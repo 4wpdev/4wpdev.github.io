@@ -1,0 +1,10 @@
+---
+layout: default
+title: 4WP.dev notes
+---
+{% assign groups = site.posts | group_by: "series" %}
+<section class="hero"><h1>WordPress, one layer at a time</h1><p>Short introductions to the free courses of 4wp.dev. Read a module here, practise in the lessons there.</p></section>
+{% for group in groups %}{% assign parts = group.items | sort: "part", "last" %}{% assign first_part = parts | first %}
+<h2>{{ first_part.series_title | default: "Notes" }}</h2>
+<div class="list">{% for p in parts %}<a href="{{ p.url | relative_url }}">{% if p.image %}<img src="{{ p.image | relative_url }}" alt="" width="1920" height="1080" loading="lazy">{% endif %}{% if p.nav %}<span class="kicker">{{ p.nav }}</span>{% endif %}<strong>{{ p.subtitle | default: p.title }}</strong><span>{{ p.description }}</span></a>{% endfor %}</div>
+{% endfor %}

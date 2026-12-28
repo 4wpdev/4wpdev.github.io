@@ -1,0 +1,16 @@
+title: 4WP.dev notes
+description: Short introductions to the free WordPress courses of 4wp.dev, module by module.
+url: https://4wpdev.github.io
+author:
+  name: Anatoliy Dovgun
+  url: https://4wp.dev/
+lang: en
+future: false
+markdown: kramdown
+kramdown:
+  input: GFM
+  syntax_highlighter: rouge
+plugins:
+  - jekyll-seo-tag
+  - jekyll-feed
+exclude: [README.md, .generated]
